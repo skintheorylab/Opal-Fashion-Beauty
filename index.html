@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opal Fashion Beauty · Style & Glam</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body { transition: background 0.5s ease, color 0.3s ease; }
+    body.light .bg-white\/10 { background-color: rgba(0, 0, 0, 0.06) !important; }
+    .admin-panel { display: none; }
+    .admin-visible .admin-panel { display: block; }
+    .tab-btn.active { background-color: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body class="transition-colors duration-300 bg-gradient-to-br from-purple-600 via-pink-600 to-purple-900 text-white">
+  <div class="max-w-md mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex space-x-2">
+        <button id="themeToggle" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="copyLinkBtn" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+          <i class="fas fa-link"></i>
+        </button>
+        <button id="adminToggle" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+      <div id="visitorCount" class="text-sm bg-black/20 px-3 py-1 rounded-full text-white/80">Visitors: 1243</div>
+    </div>
+
+    <!-- Profile -->
+    <div class="flex flex-col items-center text-center">
+      <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/30 hover:scale-105 transition-transform duration-300 cursor-default">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300" alt="profile" class="w-full h-full object-cover" id="profileImg">
+      </div>
+      <h1 class="mt-4 text-2xl font-bold" id="profileName">Opal Fashion Beauty</h1>
+      <p class="text-white/70" id="profileBio">Fashion | Beauty | Lifestyle | Pakistan</p>
+      <span class="mt-2 inline-block px-3 py-1 text-xs bg-white/20 rounded-full" id="usernameDisplay">@opalfashionbeauty</span>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel mt-6 p-4 bg-white/10 rounded-2xl">
+      <!-- Tabs -->
+      <div class="flex border-b border-white/20 mb-4">
+        <button id="tabLinks" class="tab-btn flex-1 py-2 text-center active" data-tab="links">Links</button>
+        <button id="tabProfile" class="tab-btn flex-1 py-2 text-center" data-tab="profile">Profile & Theme</button>
+        <button id="tabUsername" class="tab-btn flex-1 py-2 text-center" data-tab="username">Username/URL</button>
+      </div>
+
+      <!-- Tab: Manage Links -->
+      <div id="tabLinksContent" class="tab-content">
+        <h2 class="text-xl font-bold mb-4">Manage Links</h2>
+        <div class="mb-4">
+          <input type="text" id="newTitle" placeholder="Link Title" class="w-full p-2 mb-2 rounded bg-white/20 text-white">
+          <input type="text" id="newUrl" placeholder="URL" class="w-full p-2 mb-2 rounded bg-white/20 text-white">
+          <button id="addLinkBtn" class="w-full bg-green-600 hover:bg-green-700 p-2 rounded font-bold">
+            <i class="fas fa-plus"></i> Add Link
+          </button>
+        </div>
+        <div id="adminLinksList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      </div>
+
+      <!-- Tab: Profile & Theme -->
+      <div id="tabProfileContent" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Profile Settings</h2>
+        <div class="space-y-3">
+          <input type="text" id="adminName" placeholder="Your Name" class="w-full p-2 rounded bg-white/20 text-white">
+          <input type="text" id="adminBio" placeholder="Short Bio" class="w-full p-2 rounded bg-white/20 text-white">
+          <input type="text" id="adminProfilePic" placeholder="Logo/Profile Image URL" class="w-full p-2 rounded bg-white/20 text-white">
+          
+          <label class="block text-sm text-white/70 mt-2">Theme</label>
+          <select id="themeSelect" class="w-full p-2 rounded bg-white/20 text-white">
+            <option value="default">Default (Purple)</option>
+            <option value="motivation">🔥 Motivation</option>
+            <option value="skincare">✨ Skincare</option>
+            <option value="fashion" selected>👗 Fashion Beauty</option>
+          </select>
+
+          <button id="saveProfileBtn" class="w-full bg-blue-600 hover:bg-blue-700 p-2 rounded font-bold">
+            <i class="fas fa-save"></i> Save Profile
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Username/URL Settings -->
+      <div id="tabUsernameContent" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Your Custom URL</h2>
+        <p class="text-sm text-white/70 mb-2">Username ke hisab se alag profile load hogi</p>
+        <input type="text" id="adminUsername" placeholder="Enter username (e.g., skincare)" class="w-full p-2 mb-2 rounded bg-white/20 text-white" value="opalfashionbeauty">
+        <button id="setUsernameBtn" class="w-full bg-purple-600 hover:bg-purple-700 p-2 rounded font-bold mb-4">
+          <i class="fas fa-link"></i> Set as My Username
+        </button>
+        
+        <div class="bg-white/5 p-3 rounded">
+          <p class="text-sm mb-1">Your profile URL will be:</p>
+          <code class="text-xs bg-black/30 p-1 rounded block break-all" id="profileUrlDisplay">https://yoursite.com?user=opalfashionbeauty</code>
+          <button id="copyProfileUrlBtn" class="mt-2 text-sm bg-white/10 hover:bg-white/20 p-1 rounded w-full">
+            <i class="fas fa-copy"></i> Copy URL
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Links Container -->
+    <div class="mt-8 space-y-3" id="linksContainer"></div>
+
+    <!-- Social + Copyright -->
+    <div class="mt-8 text-center">
+      <div class="flex justify-center space-x-4 text-2xl" id="socialContainer"></div>
+      <p class="mt-4 text-xs text-white/50" id="copyrightText">© 2025 Opal Fashion Beauty</p>
+    </div>
+    <div class="text-center text-xs text-white/30 mt-4">Admin panel se sab change karein</div>
+  </div>
+
+  <script>
+    (function() {
+      // ========== GET USERNAME FROM URL ==========
+      const urlParams = new URLSearchParams(window.location.search);
+      const currentUser = urlParams.get('user') || 'opalfashionbeauty'; // Default username set
+
+      // ========== LOAD PROFILES FROM LOCALSTORAGE ==========
+      let allProfiles = JSON.parse(localStorage.getItem('allProfiles')) || {};
+      
+      // Default profiles agar koi nahi
+      if (Object.keys(allProfiles).length === 0) {
+        allProfiles = {
+          default: {
+            name: "Your Name / Brand",
+            bio: "Content Creator | Entrepreneur | Lahore, Pakistan",
+            profilePic: "https://picsum.photos/id/64/300",
+            theme: "default",
+            links: [
+              { title: "Instagram", url: "https://instagram.com/username" },
+              { title: "YouTube", url: "https://youtube.com/@username" },
+              { title: "Website", url: "https://example.com" },
+              { title: "TikTok", url: "https://tiktok.com/@username" },
+              { title: "Twitter", url: "https://twitter.com/username" },
+              { title: "Spotify", url: "https://open.spotify.com/user/example" },
+              { title: "Email", url: "mailto:hello@example.com" },
+              { title: "Shop", url: "https://shop.example.com" }
+            ],
+            socialLinks: [
+              { icon: "fab fa-instagram", url: "https://instagram.com/username" },
+              { icon: "fab fa-youtube", url: "https://youtube.com/@username" },
+              { icon: "fab fa-tiktok", url: "https://tiktok.com/@username" },
+              { icon: "fab fa-twitter", url: "https://twitter.com/username" },
+              { icon: "fab fa-spotify", url: "https://open.spotify.com/user/example" }
+            ],
+            copyright: "© 2025 Your Brand"
+          },
+          opalfashionbeauty: {
+            name: "Opal Fashion Beauty",
+            bio: "Fashion | Beauty | Lifestyle | Pakistan",
+            profilePic: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300",
+            theme: "fashion",
+            links: [
+              { title: "Instagram", url: "https://instagram.com/opalfashionbeauty" },
+              { title: "YouTube", url: "https://youtube.com/@opalfashionbeauty" },
+              { title: "Fashion Blog", url: "https://opalfashionbeauty.com/blog" },
+              { title: "Makeup Tutorials", url: "https://youtube.com/playlist" },
+              { title: "Shop My Look", url: "https://shop.opalfashionbeauty.com" },
+              { title: "Pinterest", url: "https://pinterest.com/opalfashionbeauty" },
+              { title: "TikTok", url: "https://tiktok.com/@opalfashionbeauty" },
+              { title: "Facebook", url: "https://facebook.com/opalfashionbeauty" }
+            ],
+            socialLinks: [
+              { icon: "fab fa-instagram", url: "https://instagram.com/opalfashionbeauty" },
+              { icon: "fab fa-youtube", url: "https://youtube.com/@opalfashionbeauty" },
+              { icon: "fab fa-pinterest", url: "https://pinterest.com/opalfashionbeauty" },
+              { icon: "fab fa-tiktok", url: "https://tiktok.com/@opalfashionbeauty" },
+              { icon: "fab fa-facebook", url: "https://facebook.com/opalfashionbeauty" }
+            ],
+            copyright: "© 2025 Opal Fashion Beauty"
+          },
+          skincare: {
+            name: "Glow with Alia",
+            bio: "Skincare expert | Beauty tips | Pakistan",
+            profilePic: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300",
+            theme: "skincare",
+            links: [
+              { title: "Skin Routine", url: "https://example.com/routine" },
+              { title: "Best Products", url: "https://example.com/products" },
+              { title: "YouTube Reviews", url: "https://youtube.com/@skincare" }
+            ],
+            socialLinks: [
+              { icon: "fab fa-instagram", url: "https://instagram.com/skincare" },
+              { icon: "fab fa-youtube", url: "https://youtube.com/@skincare" }
+            ],
+            copyright: "© 2025 Skincare by Alia"
+          },
+          motivation: {
+            name: "Motivation Hub",
+            bio: "Daily quotes | Success mindset",
+            profilePic: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300",
+            theme: "motivation",
+            links: [
+              { title: "Daily Quotes", url: "https://example.com/quotes" },
+              { title: "Success Stories", url: "https://example.com/success" },
+              { title: "YouTube Channel", url: "https://youtube.com/@motivation" }
+            ],
+            socialLinks: [
+              { icon: "fab fa-instagram", url: "https://instagram.com/motivation" },
+              { icon: "fab fa-twitter", url: "https://twitter.com/motivation" }
+            ],
+            copyright: "© 2025 Motivation Hub"
+          }
+        };
+        localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+      }
+
+      // Ensure current user profile exists
+      if (!allProfiles[currentUser]) {
+        allProfiles[currentUser] = JSON.parse(JSON.stringify(allProfiles.default)); // clone default
+        localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+      }
+
+      // Current profile data
+      let settings = allProfiles[currentUser];
+      let links = settings.links || [];
+
+      // ========== AUTO ICON ==========
+      function getIconForLink(title, url) {
+        const text = (title + ' ' + url).toLowerCase();
+        if (text.includes('instagram')) return 'fab fa-instagram';
+        if (text.includes('youtube')) return 'fab fa-youtube';
+        if (text.includes('tiktok')) return 'fab fa-tiktok';
+        if (text.includes('twitter')) return 'fab fa-twitter';
+        if (text.includes('pinterest')) return 'fab fa-pinterest';
+        if (text.includes('facebook')) return 'fab fa-facebook';
+        if (text.includes('spotify')) return 'fab fa-spotify';
+        if (text.includes('mailto:') || text.includes('email')) return 'fas fa-envelope';
+        if (text.includes('shop') || text.includes('store')) return 'fas fa-shop';
+        if (text.includes('blog')) return 'fas fa-blog';
+        return 'fas fa-link';
+      }
+
+      // ========== APPLY THEME ==========
+      function applyTheme(themeName) {
+        const body = document.body;
+        let gradient = "linear-gradient(to bottom right, #581c87, #6b21a5, #111827)";
+        if (themeName === 'motivation') {
+          gradient = "linear-gradient(to bottom right, #f97316, #dc2626, #7f1d1d)";
+        } else if (themeName === 'skincare') {
+          gradient = "linear-gradient(to bottom right, #fbcfe8, #f472b6, #831843)";
+        } else if (themeName === 'fashion') {
+          gradient = "linear-gradient(to bottom right, #c084fc, #a21caf, #4a044e)";
+        }
+        body.style.background = gradient;
+      }
+
+      // ========== RENDER ALL ==========
+      function renderAll() {
+        document.getElementById('profileName').innerText = settings.name;
+        document.getElementById('profileBio').innerText = settings.bio;
+        document.getElementById('profileImg').src = settings.profilePic;
+        document.getElementById('usernameDisplay').innerText = '@' + currentUser;
+
+        // Links
+        const container = document.getElementById('linksContainer');
+        container.innerHTML = '';
+        links.forEach(link => {
+          const a = document.createElement('a');
+          a.href = link.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'flex items-center justify-between w-full px-6 py-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all duration-300 transform hover:scale-105';
+          const iconClass = getIconForLink(link.title, link.url);
+          a.innerHTML = `
+            <span class="flex items-center space-x-3">
+              <i class="${iconClass} w-6 text-center"></i>
+              <span class="font-medium">${link.title}</span>
+            </span>
+            <i class="fas fa-arrow-right opacity-50"></i>
+          `;
+          container.appendChild(a);
+        });
+
+        // Admin links list
+        const adminList = document.getElementById('adminLinksList');
+        if (adminList) {
+          adminList.innerHTML = '';
+          links.forEach((link, index) => {
+            const div = document.createElement('div');
+            div.className = 'flex items-center justify-between bg-white/5 p-2 rounded';
+            div.innerHTML = `
+              <span class="truncate max-w-[150px]">${link.title}</span>
+              <div>
+                <button onclick="editLink(${index})" class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                <button onclick="deleteLink(${index})" class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+              </div>
+            `;
+            adminList.appendChild(div);
+          });
+        }
+
+        // Social icons
+        const socialContainer = document.getElementById('socialContainer');
+        socialContainer.innerHTML = '';
+        (settings.socialLinks || []).forEach(social => {
+          const a = document.createElement('a');
+          a.href = social.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'text-white/70 hover:text-white transition hover:scale-110 inline-block';
+          a.innerHTML = `<i class="${social.icon}"></i>`;
+          socialContainer.appendChild(a);
+        });
+
+        document.getElementById('copyrightText').innerText = settings.copyright || '© 2025 Your Brand';
+        applyTheme(settings.theme);
+
+        // Fill admin fields
+        document.getElementById('adminName').value = settings.name || '';
+        document.getElementById('adminBio').value = settings.bio || '';
+        document.getElementById('adminProfilePic').value = settings.profilePic || '';
+        document.getElementById('themeSelect').value = settings.theme || 'default';
+        document.getElementById('adminUsername').value = currentUser;
+
+        // Update URL display
+        const urlDisplay = document.getElementById('profileUrlDisplay');
+        const baseUrl = window.location.origin + window.location.pathname;
+        urlDisplay.innerText = baseUrl + '?user=' + currentUser;
+      }
+
+      // ========== ADMIN FUNCTIONS ==========
+      window.editLink = function(index) {
+        const newTitle = prompt('New title:', links[index].title);
+        if (newTitle) {
+          const newUrl = prompt('New URL:', links[index].url);
+          if (newUrl) {
+            links[index] = { title: newTitle, url: newUrl };
+            settings.links = links;
+            allProfiles[currentUser] = settings;
+            localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+            renderAll();
+          }
+        }
+      };
+
+      window.deleteLink = function(index) {
+        if (confirm('Delete?')) {
+          links.splice(index, 1);
+          settings.links = links;
+          allProfiles[currentUser] = settings;
+          localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+          renderAll();
+        }
+      };
+
+      document.getElementById('addLinkBtn').addEventListener('click', () => {
+        const title = document.getElementById('newTitle').value.trim();
+        const url = document.getElementById('newUrl').value.trim();
+        if (title && url) {
+          links.push({ title, url });
+          settings.links = links;
+          allProfiles[currentUser] = settings;
+          localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+          renderAll();
+          document.getElementById('newTitle').value = '';
+          document.getElementById('newUrl').value = '';
+        } else {
+          alert('Dono fields bharo');
+        }
+      });
+
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        settings.name = document.getElementById('adminName').value.trim() || settings.name;
+        settings.bio = document.getElementById('adminBio').value.trim() || settings.bio;
+        settings.profilePic = document.getElementById('adminProfilePic').value.trim() || settings.profilePic;
+        settings.theme = document.getElementById('themeSelect').value;
+        
+        allProfiles[currentUser] = settings;
+        localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+        renderAll();
+        alert('Profile saved!');
+      });
+
+      document.getElementById('setUsernameBtn').addEventListener('click', () => {
+        const newUsername = document.getElementById('adminUsername').value.trim().toLowerCase().replace(/\s+/g, '');
+        if (newUsername && newUsername !== currentUser) {
+          // Create new profile if not exists
+          if (!allProfiles[newUsername]) {
+            allProfiles[newUsername] = JSON.parse(JSON.stringify(settings));
+            localStorage.setItem('allProfiles', JSON.stringify(allProfiles));
+          }
+          // Redirect to new username
+          window.location.href = window.location.pathname + '?user=' + newUsername;
+        }
+      });
+
+      document.getElementById('copyProfileUrlBtn').addEventListener('click', () => {
+        const url = document.getElementById('profileUrlDisplay').innerText;
+        navigator.clipboard.writeText(url).then(() => {
+          alert('URL copied!');
+        });
+      });
+
+      // ========== TAB SWITCHING ==========
+      const tabLinks = document.getElementById('tabLinks');
+      const tabProfile = document.getElementById('tabProfile');
+      const tabUsername = document.getElementById('tabUsername');
+      const tabLinksContent = document.getElementById('tabLinksContent');
+      const tabProfileContent = document.getElementById('tabProfileContent');
+      const tabUsernameContent = document.getElementById('tabUsernameContent');
+
+      tabLinks.addEventListener('click', () => {
+        [tabLinks, tabProfile, tabUsername].forEach(b => b.classList.remove('active'));
+        tabLinks.classList.add('active');
+        tabLinksContent.classList.remove('hidden');
+        tabProfileContent.classList.add('hidden');
+        tabUsernameContent.classList.add('hidden');
+      });
+
+      tabProfile.addEventListener('click', () => {
+        [tabLinks, tabProfile, tabUsername].forEach(b => b.classList.remove('active'));
+        tabProfile.classList.add('active');
+        tabProfileContent.classList.remove('hidden');
+        tabLinksContent.classList.add('hidden');
+        tabUsernameContent.classList.add('hidden');
+      });
+
+      tabUsername.addEventListener('click', () => {
+        [tabLinks, tabProfile, tabUsername].forEach(b => b.classList.remove('active'));
+        tabUsername.classList.add('active');
+        tabUsernameContent.classList.remove('hidden');
+        tabLinksContent.classList.add('hidden');
+        tabProfileContent.classList.add('hidden');
+      });
+
+      // ========== ADMIN TOGGLE ==========
+      document.getElementById('adminToggle').addEventListener('click', () => {
+        document.body.classList.toggle('admin-visible');
+        const icon = document.querySelector('#adminToggle i');
+        icon.className = document.body.classList.contains('admin-visible') ? 'fas fa-times' : 'fas fa-cog';
+      });
+
+      // ========== DARK/LIGHT TOGGLE ==========
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      let isDark = true;
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        if (isDark) {
+          body.style.color = "white";
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+          body.classList.remove('light');
+          applyTheme(settings.theme);
+        } else {
+          body.style.background = "linear-gradient(to bottom right, #f3e8ff, #e9d5ff, #f9fafb)";
+          body.style.color = "#1f2937";
+          themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+          body.classList.add('light');
+        }
+      });
+
+      // ========== COPY LINK BUTTON ==========
+      document.getElementById('copyLinkBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          const btn = document.getElementById('copyLinkBtn');
+          const original = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-check"></i>';
+          setTimeout(() => btn.innerHTML = original, 2000);
+        });
+      });
+
+      // ========== VISITOR COUNTER ==========
+      let visitorCount = localStorage.getItem('visitorCount_' + currentUser);
+      if (visitorCount) {
+        visitorCount = parseInt(visitorCount, 10) + 1;
+      } else {
+        visitorCount = 1243;
+      }
+      localStorage.setItem('visitorCount_' + currentUser, visitorCount);
+      document.getElementById('visitorCount').innerText = `Visitors: ${visitorCount}`;
+
+      // ========== INIT ==========
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
